@@ -45,12 +45,11 @@ Para empezar de nuevo, detén el servidor y borra la carpeta `datos/`. El puerto
 
 ## Cómo está hecho
 
-```mermaid
-flowchart LR
-  P["Página<br/>React y TypeScript"] -->|"API REST, sesión en cookie"| S["Servidor<br/>Express"]
-  S --> C["Citas"] & F["Facturas"] & G["Seguros"] & A["Avisos"]
-  C & F & G & A --> B[("SQLite")]
-```
+| Parte | Hecha con | Qué hace |
+| --- | --- | --- |
+| Página | React y TypeScript | Las pantallas de la clínica y del paciente |
+| Servidor | Express | API REST con sesión en cookie: citas, facturas, seguros y avisos |
+| Datos | SQLite | Guarda todo en un archivo |
 
 Las reglas que importan no dependen solo de la pantalla:
 
