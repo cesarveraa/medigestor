@@ -28,15 +28,15 @@ CREATE TABLE citas (
 -- Dos personas no pueden quedarse con el mismo turno, aunque reserven a la vez.
 CREATE UNIQUE INDEX turno_medico ON citas (medico, fecha, hora) WHERE estado <> 'cancelada';
 CREATE UNIQUE INDEX turno_paciente ON citas (paciente, fecha, hora) WHERE estado <> 'cancelada';
-CREATE TABLE facturas (
-  id INTEGER PRIMARY KEY, numero INTEGER NOT NULL UNIQUE, cita INTEGER NOT NULL REFERENCES citas, emitida TEXT NOT NULL,
+CREATE TABLE recibos (
+  id INTEGER PRIMARY KEY, numero INTEGER NOT NULL UNIQUE, cita INTEGER NOT NULL REFERENCES citas, emitido TEXT NOT NULL,
   aseguradora INTEGER REFERENCES aseguradoras, total INTEGER NOT NULL, cubre INTEGER NOT NULL,
-  metodo TEXT CHECK (metodo IN ('efectivo','tarjeta','transferencia')), pagada TEXT, seguro_pagado TEXT,
-  anulada TEXT, motivo_anulacion TEXT,
-  CHECK (cubre BETWEEN 0 AND total), CHECK ((metodo IS NULL) = (pagada IS NULL))
+  metodo TEXT CHECK (metodo IN ('efectivo','tarjeta','transferencia')), pagado TEXT, seguro_pagado TEXT,
+  anulado TEXT, motivo_anulacion TEXT,
+  CHECK (cubre BETWEEN 0 AND total), CHECK ((metodo IS NULL) = (pagado IS NULL))
 ) STRICT;
--- Una sola factura vigente por cita. Anularla permite emitir otra, con número nuevo.
-CREATE UNIQUE INDEX factura_vigente ON facturas (cita) WHERE anulada IS NULL;
+-- Un solo recibo vigente por cita. Anularlo permite emitir otro, con número nuevo.
+CREATE UNIQUE INDEX recibo_vigente ON recibos (cita) WHERE anulado IS NULL;
 CREATE TABLE campanas (
   id INTEGER PRIMARY KEY, titulo TEXT NOT NULL, texto TEXT NOT NULL, desde TEXT NOT NULL, hasta TEXT NOT NULL,
   especialidad INTEGER REFERENCES especialidades, publicada TEXT, CHECK (hasta >= desde)

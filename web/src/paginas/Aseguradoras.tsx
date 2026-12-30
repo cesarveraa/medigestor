@@ -46,7 +46,7 @@ function Editar({ aseguradora: a, alCerrar, alGuardar }: { aseguradora?: Asegura
           <div key={e.id}><span>{e.nombre}</span><label>Precio en Bs<input name={`p${e.id}`} type="number" min="0.01" step="0.01" defaultValue={c && c.precio / 100} /></label><label>Cubre %<input name={`c${e.id}`} type="number" min="0" max="100" required defaultValue={c?.cobertura ?? 0} /></label></div>
         ); })}
       </fieldset>
-      <p className="nota">Las facturas ya emitidas no cambian.</p>
+      <p className="nota">Los recibos ya emitidos no cambian.</p>
       <button className="boton">Guardar</button>
     </form></Panel>
   );

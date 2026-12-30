@@ -5,9 +5,9 @@ const DIAS_ADELANTE = 60;
 
 const VISTA = `SELECT c.id, c.fecha, c.hora, c.motivo, c.estado, c.medico, m.nombre AS nombreMedico, e.id AS especialidad, e.nombre AS nombreEspecialidad,
   p.id AS paciente, p.nombre AS nombrePaciente, p.telefono, a.nombre AS seguro,
-  f.id AS factura, f.pagada
+  f.id AS recibo, f.pagado
   FROM citas c JOIN medicos m ON m.id = c.medico JOIN especialidades e ON e.id = m.especialidad JOIN usuarios p ON p.id = c.paciente
-  LEFT JOIN aseguradoras a ON a.id = p.aseguradora LEFT JOIN facturas f ON f.cita = c.id AND f.anulada IS NULL`;
+  LEFT JOIN aseguradoras a ON a.id = p.aseguradora LEFT JOIN recibos f ON f.cita = c.id AND f.anulado IS NULL`;
 
 export function turnos({ desde, hasta }) {
   const min = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3));

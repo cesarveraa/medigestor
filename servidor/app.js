@@ -4,7 +4,7 @@ import { crearAvisos } from './avisos.js';
 import { crearCitas } from './citas.js';
 import { Aviso, enBolivia, exigir } from './comun.js';
 import { crearCuentas } from './cuentas.js';
-import { crearFacturas } from './facturas.js';
+import { crearRecibos } from './recibos.js';
 import { crearSeguros } from './seguros.js';
 
 const WEB = fileURLToPath(new URL('../web/dist', import.meta.url));
@@ -12,7 +12,7 @@ const WEB = fileURLToPath(new URL('../web/dist', import.meta.url));
 export function crearApp(db, { reloj = enBolivia, seguro = false } = {}) {
   const cuentas = crearCuentas(db);
   const citas = crearCitas(db, reloj);
-  const facturas = crearFacturas(db, reloj);
+  const recibos = crearRecibos(db, reloj);
   const seguros = crearSeguros(db);
   const avisos = crearAvisos(db, reloj);
 
@@ -51,16 +51,16 @@ export function crearApp(db, { reloj = enBolivia, seguro = false } = {}) {
   api.post('/citas', ruta('cuenta', (req, _, d) => citas.reservar(req.usuario, d)));
   api.post('/citas/:id/cancelar', ruta('cuenta', (req, _, __, id) => citas.cancelar(req.usuario, id)));
   api.post('/citas/:id/atender', ruta('clinica', (_, __, ___, id) => citas.atender(id)));
-  api.get('/citas/:id/cuenta', ruta('clinica', (_, __, ___, id) => facturas.cuenta(id)));
-  api.post('/citas/:id/factura', ruta('clinica', (_, __, d, id) => facturas.emitir(id, d.metodo)));
+  api.get('/citas/:id/cuenta', ruta('clinica', (_, __, ___, id) => recibos.cuenta(id)));
+  api.post('/citas/:id/recibo', ruta('clinica', (_, __, d, id) => recibos.emitir(id, d.metodo)));
   api.get('/agenda', ruta('clinica', (req) => citas.agenda(req.query.fecha ?? reloj().fecha)));
 
-  api.get('/facturas', ruta('cuenta', (req) => facturas.lista(req.usuario)));
-  api.get('/facturas/:id', ruta('cuenta', (req, _, __, id) => facturas.ver(req.usuario, id)));
-  api.post('/facturas/:id/pagar', ruta('clinica', (_, __, d, id) => facturas.pagar(id, d.metodo)));
-  api.post('/facturas/:id/seguro', ruta('clinica', (_, __, ___, id) => facturas.cobrarSeguro(id)));
-  api.post('/facturas/:id/anular', ruta('clinica', (_, __, d, id) => facturas.anular(id, d.motivo)));
-  api.get('/caja', ruta('clinica', () => facturas.caja()));
+  api.get('/recibos', ruta('cuenta', (req) => recibos.lista(req.usuario)));
+  api.get('/recibos/:id', ruta('cuenta', (req, _, __, id) => recibos.ver(req.usuario, id)));
+  api.post('/recibos/:id/pagar', ruta('clinica', (_, __, d, id) => recibos.pagar(id, d.metodo)));
+  api.post('/recibos/:id/seguro', ruta('clinica', (_, __, ___, id) => recibos.cobrarSeguro(id)));
+  api.post('/recibos/:id/anular', ruta('clinica', (_, __, d, id) => recibos.anular(id, d.motivo)));
+  api.get('/caja', ruta('clinica', () => recibos.caja()));
 
   api.get('/aseguradoras', ruta('clinica', () => seguros.lista()));
   api.post('/aseguradoras', ruta('clinica', (_, __, d) => seguros.guardar(null, d)));

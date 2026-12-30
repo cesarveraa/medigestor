@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { bs, dia, enviar, minutos, sumarDias, useDatos, type Agenda as Datos, type Cita, type Cuenta, type Factura, type Metodo } from '../api';
+import { bs, dia, enviar, minutos, sumarDias, useDatos, type Agenda as Datos, type Cita, type Cuenta, type Recibo, type Metodo } from '../api';
 import { Especialidad, Estado, Panel, useClinica } from '../piezas';
 import { ElegirTurno } from './Reservar';
 
@@ -79,11 +79,11 @@ function DetalleCita({ cita: c, hoy, alCerrar, alCambiar }: { cita: Cita; hoy: s
   const { avisar } = useClinica();
   const navegar = useNavigate();
   const [ocupado, setOcupado] = useState(false);
-  const cobrar = c.estado === 'atendida' && !c.factura;
-  const { datos: cuenta } = useDatos<Cuenta>(c.factura ? null : `/citas/${c.id}/cuenta`);
+  const cobrar = c.estado === 'atendida' && !c.recibo;
+  const { datos: cuenta } = useDatos<Cuenta>(c.recibo ? null : `/citas/${c.id}/cuenta`);
   const hacer = (accion: string, cuerpo: object, bien: string) => {
     setOcupado(true);
-    enviar<Factura>(`/citas/${c.id}/${accion}`, cuerpo).then((r) => { avisar(accion === 'factura' ? `Factura ${r.numero} emitida.` : bien); alCambiar(); if (accion === 'cancelar') alCerrar(); }, (e: Error) => avisar(e.message, true)).finally(() => setOcupado(false));
+    enviar<Recibo>(`/citas/${c.id}/${accion}`, cuerpo).then((r) => { avisar(accion === 'recibo' ? `Recibo ${r.numero} emitido.` : bien); alCambiar(); if (accion === 'cancelar') alCerrar(); }, (e: Error) => avisar(e.message, true)).finally(() => setOcupado(false));
   };
   return (
     <Panel titulo={c.nombrePaciente} alCerrar={alCerrar}>
@@ -102,9 +102,9 @@ function DetalleCita({ cita: c, hoy, alCerrar, alCambiar }: { cita: Cita; hoy: s
         </div>
       )}
       {cobrar && cuenta && (cuenta.paga === 0
-        ? <button className="boton" disabled={ocupado} onClick={() => hacer('factura', {}, '')}>Emitir factura al seguro</button>
-        : <Cobrar monto={cuenta.paga} ocupado={ocupado} alElegir={(metodo) => hacer('factura', { metodo }, '')} />)}
-      {c.factura && <button className="boton" onClick={() => navegar(`/facturas/${c.factura}`)}>Ver la factura</button>}
+        ? <button className="boton" disabled={ocupado} onClick={() => hacer('recibo', {}, '')}>Emitir recibo al seguro</button>
+        : <Cobrar monto={cuenta.paga} ocupado={ocupado} alElegir={(metodo) => hacer('recibo', { metodo }, '')} />)}
+      {c.recibo && <button className="boton" onClick={() => navegar(`/recibos/${c.recibo}`)}>Ver el recibo</button>}
     </Panel>
   );
 }

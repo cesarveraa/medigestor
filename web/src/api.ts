@@ -6,14 +6,14 @@ export interface Medico { id: number; nombre: string; especialidad: number; desd
 export interface Catalogo { fecha: string; hora: string; especialidades: Especialidad[]; medicos: Medico[] }
 export interface Cita {
   id: number; fecha: string; hora: string; motivo: string; estado: 'programada' | 'atendida' | 'cancelada'; medico: number; nombreMedico: string;
-  especialidad: number; nombreEspecialidad: string; paciente: number; nombrePaciente: string; telefono: string; seguro: string | null; factura: number | null; pagada: string | null;
+  especialidad: number; nombreEspecialidad: string; paciente: number; nombrePaciente: string; telefono: string; seguro: string | null; recibo: number | null; pagado: string | null;
 }
 export interface Agenda { fecha: string; hora: string; citas: Cita[]; semana: { fecha: string; citas: number }[] }
 export interface Cuenta { precio: number; total: number; cubre: number; paga: number; cobertura: number; seguro: string | null }
 export type Metodo = 'efectivo' | 'tarjeta' | 'transferencia';
-export interface Factura {
-  id: number; numero: number; cita: number; emitida: string; total: number; cubre: number; paciente_paga: number; metodo: Metodo | null; pagada: string | null; seguro_pagado: string | null;
-  anulada: string | null; motivo_anulacion: string | null; fecha: string; hora: string; motivo: string; paciente: string; poliza: string | null; medico: string; especialidad: string; seguro: string | null;
+export interface Recibo {
+  id: number; numero: number; cita: number; emitido: string; total: number; cubre: number; paciente_paga: number; metodo: Metodo | null; pagado: string | null; seguro_pagado: string | null;
+  anulado: string | null; motivo_anulacion: string | null; fecha: string; hora: string; motivo: string; paciente: string; poliza: string | null; medico: string; especialidad: string; seguro: string | null;
 }
 export interface Convenio { especialidad: number; precio: number; cobertura: number }
 export interface Aseguradora { id: number; nombre: string; correo: string; telefono: string; afiliados: number; debe: number; convenios: Convenio[] }

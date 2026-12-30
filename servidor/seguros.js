@@ -3,13 +3,13 @@ import { exigir, texto } from './comun.js';
 
 export function crearSeguros(db) {
   const lista = () => db.prepare(`SELECT a.*, (SELECT count(*) FROM usuarios WHERE aseguradora = a.id) AS afiliados,
-    (SELECT coalesce(sum(cubre), 0) FROM facturas WHERE aseguradora = a.id AND anulada IS NULL AND seguro_pagado IS NULL) AS debe FROM aseguradoras a ORDER BY nombre`).all()
+    (SELECT coalesce(sum(cubre), 0) FROM recibos WHERE aseguradora = a.id AND anulado IS NULL AND seguro_pagado IS NULL) AS debe FROM aseguradoras a ORDER BY nombre`).all()
     .map((a) => ({ ...a, convenios: db.prepare('SELECT especialidad, precio, cobertura FROM convenios WHERE aseguradora = ?').all(a.id) }));
 
   return {
     lista,
 
-    /** Crea o cambia una aseguradora con sus convenios. Las facturas ya emitidas conservan sus montos. */
+    /** Crea o cambia una aseguradora con sus convenios. Los recibos ya emitidos conservan sus montos. */
     guardar: (id, { nombre, correo, telefono, convenios }) => transaccion(db, () => {
       const datos = [texto(nombre, 'Nombre', 80), texto(correo, 'Correo', 120), texto(telefono, 'Teléfono', 20)];
       exigir(Array.isArray(convenios), 'Faltan los convenios.');

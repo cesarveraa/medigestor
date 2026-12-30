@@ -39,7 +39,7 @@ export function sembrar(db, hoy) {
     const total = c.acordado ?? c.precio;
     const cubre = c.acordado ? Math.ceil((total * c.cobertura) / 100) : 0;
     const paga = i % 5 !== 3 || cubre === total;
-    db.prepare('INSERT INTO facturas (numero, cita, emitida, aseguradora, total, cubre, metodo, pagada, seguro_pagado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    db.prepare('INSERT INTO recibos (numero, cita, emitido, aseguradora, total, cubre, metodo, pagado, seguro_pagado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
       .run(1001 + i, c.id, c.fecha, c.aseguradora, total, cubre, paga ? ['efectivo', 'tarjeta', 'transferencia'][i % 3] : null, paga ? c.fecha : null, cubre && i < 5 ? c.fecha : null);
   });
 

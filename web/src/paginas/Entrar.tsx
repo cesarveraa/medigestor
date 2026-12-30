@@ -21,7 +21,7 @@ export function Entrar({ alEntrar }: { alEntrar: (u: Usuario) => void }) {
         <h1>La agenda de tu clínica, en una sola línea.</h1>
         {/* El pulso avanza por las horas del día. */}
         <svg viewBox="0 0 640 170" aria-hidden="true" className="pulso"><path d="M0 100h110l18-34 26 74 34-130 34 120 16-30h118l16-28 22 52 28-96 30 88 14-16h174" /></svg>
-        <p>Citas sin choques de horario, facturas que ya descuentan el seguro y avisos para tus pacientes.</p>
+        <p>Citas sin choques de horario, recibos que ya descuentan el seguro y avisos para tus pacientes.</p>
       </section>
       <form onSubmit={alEnviar}>
         <h2>{nueva ? 'Crea tu cuenta de paciente' : 'Entra a tu cuenta'}</h2>

@@ -80,12 +80,12 @@ input, select, textarea { font: inherit; font-weight: 400; color: inherit; width
 .bloque { display: grid; gap: .8rem; }
 .filas { background: #fff; border-radius: 30px; box-shadow: var(--sombra); padding: .5rem; } .filas li { display: flex; align-items: center; gap: 1rem; padding: .8rem 1rem; border-radius: 24px; } .filas li > div { flex: 1; min-width: 0; display: grid; } .filas li span:not(.esp) { color: var(--gris); } .filas .cancelada strong { text-decoration: line-through; font-weight: 400; }
 
-/* Facturas */
+/* Recibos */
 .caja { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 1.6rem; background: var(--noche); color: #fff; border-radius: 34px; padding: 1.6rem 2rem; gap: 1rem; } .caja div { display: grid; gap: 0; } .caja dt { color: #a9cdf2; } .caja dd { font-size: clamp(1.4rem, 3.4vw, 2.5rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.2; }
-.facturas li { padding: 0; } .facturas a { flex: 1; display: grid; grid-template-columns: 4rem minmax(0, 1fr) 9rem 9.5rem; align-items: center; gap: 1rem; padding: .8rem 1.2rem; border-radius: 24px; text-decoration: none; } .facturas a:hover { background: var(--hielo); } .facturas a > div { display: grid; } .facturas .montos { text-align: right; } .facturas b { color: var(--gris); font-weight: 450; }
+.recibos li { padding: 0; } .recibos a { flex: 1; display: grid; grid-template-columns: 4rem minmax(0, 1fr) 9rem 9.5rem; align-items: center; gap: 1rem; padding: .8rem 1.2rem; border-radius: 24px; text-decoration: none; } .recibos a:hover { background: var(--hielo); } .recibos a > div { display: grid; } .recibos .montos { text-align: right; } .recibos b { color: var(--gris); font-weight: 450; }
 em { font-style: normal; font-weight: 550; font-size: .92rem; justify-self: start; padding: .3rem .9rem; border-radius: 99px; white-space: nowrap; } .verde { background: #d2f7e6; color: #00603f; } .ambar { background: #ffe7bd; color: #7a4100; } .violeta { background: #e8deff; color: #5018bd; } .gris { background: #e4eaf1; color: #43566e; }
-.factura-pagina { display: grid; grid-template-columns: minmax(0, 42rem) 19rem; gap: 2rem; justify-content: center; align-items: start; } .factura-pagina aside { display: grid; gap: .7rem; }
-.factura { background: #fff; border-radius: 34px; box-shadow: var(--sombra); padding: clamp(1.4rem, 5vw, 3rem); display: grid; gap: 1.8rem; } .factura header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; } .factura h1 { font-size: 1.9rem; } .factura.anulada .reparto { opacity: .45; text-decoration: line-through; } .sello { background: #ffe1e8; color: #960a30; border-radius: 18px; padding: .8rem 1.2rem; font-weight: 500; }
+.recibo-pagina { display: grid; grid-template-columns: minmax(0, 42rem) 19rem; gap: 2rem; justify-content: center; align-items: start; } .recibo-pagina aside { display: grid; gap: .7rem; }
+.recibo { background: #fff; border-radius: 34px; box-shadow: var(--sombra); padding: clamp(1.4rem, 5vw, 3rem); display: grid; gap: 1.8rem; } .recibo header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; } .recibo h1 { font-size: 1.9rem; } .recibo.anulado .reparto { opacity: .45; text-decoration: line-through; } .sello { background: #ffe1e8; color: #960a30; border-radius: 18px; padding: .8rem 1.2rem; font-weight: 500; }
 .nota { color: var(--gris); font-size: .94rem; }
 
 /* Aseguradoras y avisos */
@@ -107,14 +107,14 @@ meter { display: block; width: 9rem; height: .8rem; margin-bottom: .2rem; border
 
 @media (max-width: 60rem) {
   .barra nav { order: 3; width: 100%; justify-content: space-between; } .barra nav a { flex: 1; padding: 0 .4rem; font-size: .92rem; } .quien span { display: none; }
-  .dos, .factura-pagina, .entrada { grid-template-columns: minmax(0, 1fr); } .entrada > section { gap: 1rem; } .pulso { height: 5rem; }
+  .dos, .recibo-pagina, .entrada { grid-template-columns: minmax(0, 1fr); } .entrada > section { gap: 1rem; } .pulso { height: 5rem; }
   .linea { --nombre: 8.6rem; } .linea h2 { padding-left: .7rem; font-size: .88rem; line-height: 1.15; } .linea h2 .esp { display: none; }
 }
 @media (max-width: 40rem) {
   .semana { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .3rem; } .semana > :is(:first-child, :last-child) { grid-row: 2; grid-column: span 3; padding: .3rem; } .semana small { display: none; } .semana strong { font-size: 1.3rem; } .semana button { border-radius: 16px; }
   .panel { inset: auto 0 0; width: 100%; height: auto; max-height: 92dvh; border-radius: 30px 30px 0 0; } .panel > div { min-height: 0; } @keyframes entra { from { translate: 0 5rem; opacity: 0; } }
   .caja { grid-template-columns: 1fr; padding: 1.2rem 1.5rem; gap: .5rem; } .caja div { grid-template-columns: 1fr auto; align-items: baseline; } .caja dd { font-size: 1.4rem; }
-  .facturas a { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; } .facturas b { display: none; } .avisito p { border-radius: 24px; }
+  .recibos a { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; } .recibos b { display: none; } .avisito p { border-radius: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { *, .panel[open] { animation: none !important; } }
-@media print { @page { margin: 1.5cm; } body { background: none; } .barra, .avisito, .factura-pagina aside { display: none; } main { padding: 0; } .factura-pagina { display: block; } .factura { box-shadow: none; padding: 0; } .reparto i, .marca img { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+@media print { @page { margin: 1.5cm; } body { background: none; } .barra, .avisito, .recibo-pagina aside { display: none; } main { padding: 0; } .recibo-pagina { display: block; } .recibo { box-shadow: none; padding: 0; } .reparto i, .marca img { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

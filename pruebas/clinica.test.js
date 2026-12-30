@@ -3,7 +3,7 @@ import { after, before, test } from 'node:test';
 import { crearApp } from '../servidor/app.js';
 import { abrirBase } from '../servidor/base.js';
 import { enBolivia, esFecha } from '../servidor/comun.js';
-import { repartir } from '../servidor/facturas.js';
+import { repartir } from '../servidor/recibos.js';
 
 // Un miércoles a las 10:15.
 let ahora = { fecha: '2026-12-02', hora: '10:15' };
@@ -35,11 +35,11 @@ test('cada quien ve lo suyo', async () => {
   const p = await marina();
   assert.match(p.galleta, /HttpOnly; SameSite=Strict/);
   for (const r of ['/agenda', '/caja', '/pacientes', '/aseguradoras', '/mensajes', '/citas/1/cuenta']) assert.equal((await p.get(r)).estado, 403, r);
-  for (const r of ['/recordatorios', '/citas/1/atender', '/facturas/1/anular', '/campanas']) assert.equal((await p.post(r)).estado, 403, r);
-  const mias = (await p.get('/facturas')).datos;
+  for (const r of ['/recordatorios', '/citas/1/atender', '/recibos/1/anular', '/campanas']) assert.equal((await p.post(r)).estado, 403, r);
+  const mias = (await p.get('/recibos')).datos;
   assert.ok(mias.length && mias.every((f) => f.paciente === 'Marina Choque'));
-  const ajena = (await (await clinica()).get('/facturas')).datos.find((f) => f.paciente !== 'Marina Choque');
-  assert.equal((await p.get(`/facturas/${ajena.id}`)).estado, 404);
+  const ajena = (await (await clinica()).get('/recibos')).datos.find((f) => f.paciente !== 'Marina Choque');
+  assert.equal((await p.get(`/recibos/${ajena.id}`)).estado, 404);
   assert.ok(!JSON.stringify((await (await clinica()).get('/pacientes')).datos).includes('clave'));
 });
 
@@ -92,44 +92,44 @@ test('el seguro y la persona suman siempre el total', () => {
   }
 });
 
-test('de la consulta a la factura', async () => {
+test('de la consulta al recibo', async () => {
   const r = await clinica();
   const { citas } = (await r.get('/agenda')).datos;
   const c = citas.find((x) => x.nombrePaciente === 'Marina Choque');
-  assert.equal((await r.post(`/citas/${c.id}/factura`, { metodo: 'efectivo' })).estado, 409);
+  assert.equal((await r.post(`/citas/${c.id}/recibo`, { metodo: 'efectivo' })).estado, 409);
   assert.equal((await r.post(`/citas/${c.id}/atender`)).datos.estado, 'atendida');
   assert.equal((await r.post(`/citas/${c.id}/cancelar`)).estado, 409);
   const cuenta = (await r.get(`/citas/${c.id}/cuenta`)).datos;
   assert.deepEqual([cuenta.total, cuenta.cubre, cuenta.paga, cuenta.seguro], [26000, 18200, 7800, 'Seguros Illampu']);
-  assert.equal((await r.post(`/citas/${c.id}/factura`, { metodo: 'fiado' })).estado, 400);
+  assert.equal((await r.post(`/citas/${c.id}/recibo`, { metodo: 'fiado' })).estado, 400);
 
   const antes = (await r.get('/caja')).datos;
-  const intentos = await Promise.all([1, 2, 3].map(() => r.post(`/citas/${c.id}/factura`)));
+  const intentos = await Promise.all([1, 2, 3].map(() => r.post(`/citas/${c.id}/recibo`)));
   assert.deepEqual(intentos.map((x) => x.estado).sort(), [200, 409, 409]);
   const f = intentos.find((x) => x.estado === 200).datos;
-  assert.equal(f.pagada, null);
-  assert.equal((await r.post(`/facturas/${f.id}/pagar`, { metodo: 'tarjeta' })).datos.pagada, ahora.fecha);
-  assert.equal((await r.post(`/facturas/${f.id}/pagar`, { metodo: 'tarjeta' })).estado, 409);
+  assert.equal(f.pagado, null);
+  assert.equal((await r.post(`/recibos/${f.id}/pagar`, { metodo: 'tarjeta' })).datos.pagado, ahora.fecha);
+  assert.equal((await r.post(`/recibos/${f.id}/pagar`, { metodo: 'tarjeta' })).estado, 409);
   let caja = (await r.get('/caja')).datos;
   assert.deepEqual([caja.hoy - antes.hoy, caja.seguros - antes.seguros], [7800, 18200]);
-  assert.equal((await r.post(`/facturas/${f.id}/seguro`)).estado, 200);
+  assert.equal((await r.post(`/recibos/${f.id}/seguro`)).estado, 200);
 
   // Anular no borra: conserva el número y permite emitir otra.
-  assert.equal((await r.post(`/facturas/${f.id}/anular`, { motivo: '' })).estado, 400);
-  assert.equal((await r.post(`/facturas/${f.id}/anular`, { motivo: 'Datos equivocados' })).datos.motivo_anulacion, 'Datos equivocados');
+  assert.equal((await r.post(`/recibos/${f.id}/anular`, { motivo: '' })).estado, 400);
+  assert.equal((await r.post(`/recibos/${f.id}/anular`, { motivo: 'Datos equivocados' })).datos.motivo_anulacion, 'Datos equivocados');
   caja = (await r.get('/caja')).datos;
   assert.equal(caja.hoy, antes.hoy);
-  const otra = (await r.post(`/citas/${c.id}/factura`, { metodo: 'efectivo' })).datos;
+  const otra = (await r.post(`/citas/${c.id}/recibo`, { metodo: 'efectivo' })).datos;
   assert.equal(otra.numero, f.numero + 1);
 });
 
-test('cambiar un convenio no cambia las facturas ya emitidas', async () => {
+test('cambiar un convenio no cambia los recibos ya emitidos', async () => {
   const r = await clinica();
   const a = (await r.get('/aseguradoras')).datos.find((x) => x.nombre === 'Seguros Illampu');
-  const antes = (await r.get('/facturas')).datos.map((f) => [f.id, f.total, f.cubre]);
+  const antes = (await r.get('/recibos')).datos.map((f) => [f.id, f.total, f.cubre]);
   const convenios = [{ especialidad: 2, precio: 30000, cobertura: 90 }];
   assert.deepEqual((await r.put(`/aseguradoras/${a.id}`, { ...a, convenios })).datos.convenios, convenios);
-  assert.deepEqual((await r.get('/facturas')).datos.map((f) => [f.id, f.total, f.cubre]), antes);
+  assert.deepEqual((await r.get('/recibos')).datos.map((f) => [f.id, f.total, f.cubre]), antes);
   // Un convenio inválido no deja nada a medias.
   assert.equal((await r.put(`/aseguradoras/${a.id}`, { ...a, convenios: [{ especialidad: 1, precio: 100, cobertura: 50 }, { especialidad: 1, precio: 100, cobertura: 150 }] })).estado, 400);
   assert.deepEqual((await r.get('/aseguradoras')).datos.find((x) => x.id === a.id).convenios, convenios);

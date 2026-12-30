@@ -5,7 +5,7 @@ import { Agenda } from './paginas/Agenda';
 import { Aseguradoras } from './paginas/Aseguradoras';
 import { Avisos } from './paginas/Avisos';
 import { Entrar } from './paginas/Entrar';
-import { FacturaSuelta, Facturas } from './paginas/Facturas';
+import { ReciboSuelta, Recibos } from './paginas/Recibos';
 import { MisCitas } from './paginas/MisCitas';
 import { Reservar } from './paginas/Reservar';
 import { Contexto, Estado } from './piezas';
@@ -44,7 +44,7 @@ export function App() {
   if (!catalogo) return <Estado />;
 
   const clinica = usuario.rol === 'clinica';
-  const enlaces = clinica ? [['/', 'Agenda'], ['/facturas', 'Facturas'], ['/aseguradoras', 'Aseguradoras'], ['/avisos', 'Avisos']] : [['/', 'Mis citas'], ['/reservar', 'Reservar'], ['/facturas', 'Facturas']];
+  const enlaces = clinica ? [['/', 'Agenda'], ['/recibos', 'Recibos'], ['/aseguradoras', 'Aseguradoras'], ['/avisos', 'Avisos']] : [['/', 'Mis citas'], ['/reservar', 'Reservar'], ['/recibos', 'Recibos']];
   return (
     <Contexto value={{ usuario, catalogo, avisar }}>
       <header className="barra">
@@ -55,8 +55,8 @@ export function App() {
       <main>
         <Routes>
           <Route path="/" element={clinica ? <Agenda /> : <MisCitas />} />
-          <Route path="/facturas" element={<Facturas />} />
-          <Route path="/facturas/:id" element={<FacturaSuelta />} />
+          <Route path="/recibos" element={<Recibos />} />
+          <Route path="/recibos/:id" element={<ReciboSuelta />} />
           {clinica ? <><Route path="/aseguradoras" element={<Aseguradoras />} /><Route path="/avisos" element={<Avisos />} /></> : <Route path="/reservar" element={<Reservar />} />}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

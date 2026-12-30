@@ -37,7 +37,7 @@ export function MisCitas() {
           {(lista as Cita[]).map((c) => (
             <li key={c.id} className={c.estado}><Especialidad id={c.especialidad} />
               <div><strong>{dia(c.fecha, { weekday: 'short', day: 'numeric', month: 'long' })}, {c.hora}</strong><span>{c.nombreMedico}. {c.motivo}</span></div>
-              {c.estado === 'cancelada' ? <span>Cancelada</span> : c.factura ? <Link className="boton suave" to={`/facturas/${c.factura}`}>Factura</Link> : t === 'Después' ? <button className="boton suave" onClick={() => setCancelar(c)}>Cancelar</button> : null}
+              {c.estado === 'cancelada' ? <span>Cancelada</span> : c.recibo ? <Link className="boton suave" to={`/recibos/${c.recibo}`}>Recibo</Link> : t === 'Después' ? <button className="boton suave" onClick={() => setCancelar(c)}>Cancelar</button> : null}
             </li>
           ))}
         </ul></section>
